@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>猫猫挤一挤 · 晚安小阁楼</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true">
+ <defs>
+  <g id="cat"><path d="M4 10 3 3Q7 3 10 7Q12 6 14 7Q17 3 21 3L20 10C27 24-3 24 4 10Z" fill="currentColor" stroke="none"/><path d="M8 12V13M16 12V13M10 16Q11 17 12 16Q13 17 14 16" stroke="var(--spot,#fff7df)" stroke-width="1.7"/></g>
+  <g id="moon"><path d="M19 16Q8 16 9 4A9 9 0 1 0 20 16Z" stroke="#a96a1b" stroke-width="1" fill="#ffc84b"/><path d="M17 2L18 6L22 7L18 8L17 12L16 8L12 7L16 6Z" stroke="none" fill="#ffc84b"/></g>
+ </defs>
+</svg>
+<main>
+ <canvas id="room"></canvas>
+ <canvas id="shade"></canvas>
+ <canvas id="figures" aria-label="拖动猫咪放上床，轻点猫咪旋转方向"></canvas>
+ <div id="night"></div>
+ <canvas id="fx"></canvas>
+ <div id="panel">
+  <header>
+   <button id="level" aria-label="选择夜晚"><svg><use href="#moon"/></svg><b></b><i></i><svg><use href="#cat"/></svg><span></span></button>
+   <button class="teal" id="book"><svg><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21M5 10H9M15 10H19M5 14H8M15 14H18"/></svg>图鉴</button>
+   <button id="sound" class="round" aria-label="关闭音效"><svg><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path id="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button>
+   <button id="help" class="round" aria-label="玩法和提示">?</button>
+  </header>
+  <div id="tip" role="status"></div>
+  <button id="lamp" aria-label="拉星星灯绳"></button>
+  <div id="result" hidden>
+   <h2></h2>
+   <p></p>
+   <div class="row"><button id="photo"><svg><rect x="2" y="6" width="20" height="15" rx="4"/><circle cx="12" cy="13" r="4"/><path d="M7 6L9 3H15L17 6"/></svg>睡相照</button><button id="retry">再摆摆</button></div>
+  </div>
+  <footer>
+   <button id="undo" class="round" aria-label="撤销"><svg><path d="M9 4L3 10L9 16M4 10H14A5 5 0 0 1 14 20H10"/></svg></button>
+   <button id="action" class="teal"><svg><use href="#moon"/></svg><b>关灯睡觉</b></button>
+   <button id="reset" class="round" aria-label="重新开始"><svg><path d="M20 5V11H14M20 10A8 8 0 1 0 19 17"/></svg></button>
+  </footer>
+ </div>
+</main>
+<dialog>
+ <div class="heading"><h2></h2><button class="round" id="close" aria-label="关闭">×</button></div>
+ <article></article>
+</dialog>
+<script>document.querySelectorAll('button svg').forEach(s=>s.setAttribute('viewBox','0 0 24 24'))</script>
+<script src="vendor/three.min.js"></script>
+<script src="puzzle.js"></script>
+<script src="room.js"></script>
+<script src="models.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
